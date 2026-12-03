@@ -28,4 +28,23 @@ Each file names its source and licence in its header. MIT notices are in `LICENS
 
 `kzzzt-close_close.glsl`, `kzzzt-open_open.glsl`
 
+## kadaliao
 
+`exit_*.glsl` are GLSL ES 3.20 ports of the macOS Metal effects from
+https://github.com/kadaliao/exit (MIT). See `LICENSES/kadaliao-MIT.txt`.
+
+## HyprWindowShade-GUI examples
+
+`dissolve_open.glsl`, `reading_mode.glsl`, `smoke_close.glsl` and
+`wobble_move.glsl` come from
+https://github.com/ManofJELLO/HyprWindowShade-GUI/tree/main/examples/shaders
+(MIT). See `LICENSES/HyprWindowShade-GUI-MIT.txt`.
+
+## LinuxDotFile
+
+The remaining added shaders (`open_*`, `close_*`, `inactive_frost`,
+`focus_glow`, `move_motion`, `resize_wobble`, `workspace_slide`,
+`urgent_pulse`, `layer_fade_*`, `pixelate_privacy`, `crt_toggle`,
+`night_warm`, `fullscreen_vignette`, `exit_random`) were written for
+https://github.com/pingod/LinuxDotFile and are released under this
+repository's MIT licence.

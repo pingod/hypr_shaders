@@ -27,6 +27,107 @@ plugin.
 All this was inspired by:  
 https://www.reddit.com/r/unixporn/comments/1qrb0v3/oc_i_made_a_glsl_shaderbased_reading_mode_that/  
 Very cool and much more functional shader for nice eink vibe.
+
+## LinuxDotFile collection
+
+Additional shaders collected in
+[pingod/LinuxDotFile](https://github.com/pingod/LinuxDotFile), merged into this
+repository so the whole set lives in one place. They follow the same
+`#version 320 es` / `v_texcoord` / `fragColor` / `tex` contract and use the
+HyprWindowShade uniforms where needed. A complete Chinese translation is in
+[README.zh-CN.md](README.zh-CN.md).
+
+### Lifecycle and layer animations
+
+One-shot shaders driven by `progress`; every `close` shader reaches alpha 0 at
+`progress == 1`.
+
+| File | Duration | What it does |
+|---|---|---|
+| `open_dissolve.glsl` | 0.42s | Reveals the window through a blocky noise threshold. |
+| `close_dissolve.glsl` | 0.36s | The same noise threshold in reverse, dissolving the window. |
+| `open_pixelate.glsl` | 0.34s | Starts as large pixel blocks and resolves to the live image. |
+| `close_pixelate.glsl` | 0.30s | Coarsens the window into blocks, then fades them out. |
+| `open_zoom.glsl` | 0.34s | Scales up from 0.92 while fading in. |
+| `close_zoom.glsl` | 0.30s | Scales to 1.08 while fading out. |
+| `layer_fade_open.glsl` | 0.24s | Cubic ease-in fade for layer surfaces (bar, dock, tooltips). |
+| `layer_fade_close.glsl` | 0.18s | Linear fade-out for layer surfaces. |
+
+### Persistent and state shaders
+
+These are meant to stay on a window (or be toggled with a key).
+
+| File | What it does |
+|---|---|
+| `inactive_frost.glsl` | Slight blur and dim on unfocused windows; blur radius is a `@param`. |
+| `focus_glow.glsl` | Brief warm edge glow when a window gains focus; colour is a `@color`. |
+| `urgent_pulse.glsl` | Red pulse for an urgent window (1.8s); colour is a `@color`. |
+| `pixelate_privacy.glsl` | Toggleable privacy pixelation (`@param` block size). |
+| `crt_toggle.glsl` | Toggleable CRT look: scanlines, chromatic aberration and vignette. |
+| `night_warm.glsl` | Toggleable warm colour shift with adjustable warmth and brightness. |
+| `fullscreen_vignette.glsl` | Static vignette, included as an optional extra (not wired by default). |
+
+### Motion shaders
+
+Driven by the gesture uniforms; `@settle` controls the tail after motion stops.
+
+| File | Settle | What it does |
+|---|---|---|
+| `move_motion.glsl` | 0.22s | Velocity-based smear while a window is moved. |
+| `resize_wobble.glsl` | 0.18s | Wobble driven by the resize velocity. |
+| `workspace_slide.glsl` | 0.20s | Horizontal smear while changing workspaces. |
+
+### Exit animations (ported from kadaliao/exit)
+
+GLSL ES 3.20 ports of the macOS Metal effects in
+[kadaliao/exit](https://github.com/kadaliao/exit) (MIT). The close shaders are
+snapshot-aware: they sample through `window_rect` instead of raw UVs, because
+Hyprland's close snapshot spans the whole monitor. Each `@duration` is the
+tested value.
+
+| File | Duration | What it does |
+|---|---|---|
+| `exit_oldtv.glsl` | 0.62s | CRT power-off: collapse to a bright line, then a dot. |
+| `exit_glitch.glsl` | 0.80s | Digital signal corruption: tearing, RGB split, noise. |
+| `exit_burn.glsl` | 1.25s | A fire line burns through, leaving charred edges and sparks. |
+| `exit_black_hole.glsl` | 1.15s | A singularity twists the window into a vortex. |
+| `exit_melt.glsl` | 1.20s | Wax-like melt and drip. |
+| `exit_vacuum.glsl` | 0.75s | Sucked into a point and spun away. |
+| `exit_dust.glsl` | 1.35s | Crumbles into ash and blows away. |
+| `exit_pixel_dissolve.glsl` | 0.95s | Breaks into blocky pixels that drift off. |
+| `exit_shatter.glsl` | 1.05s | Glass shatters and the shards tumble away. |
+| `exit_confetti.glsl` | 1.40s | Bursts into coloured confetti. |
+| `exit_sticker_peel.glsl` | 1.05s | Peels away from a corner like a sticker. |
+| `exit_ascii.glsl` | 1.35s | Turns into phosphor-green characters and is wiped bottom-up. |
+| `exit_glint.glsl` | 0.90s | Open: a light sweep crosses the new window and lights its edges. |
+| `exit_sparkle.glsl` | 0.95s | Open: star sparkles and a halo along the window edges. |
+| `exit_random.glsl` | 0.55s | Fallback random close; picks one of the 12 close effects per window (see below). |
+
+### Examples from HyprWindowShade-GUI
+
+Taken from the
+[GUI examples](https://github.com/ManofJELLO/HyprWindowShade-GUI/tree/main/examples/shaders)
+(MIT).
+
+| File | Duration | What it does |
+|---|---|---|
+| `dissolve_open.glsl` | 0.40s | Blocky noise reveal (a different flavour from `open_dissolve`). |
+| `reading_mode.glsl` | — | Persistent low-saturation, paper-like reading treatment. |
+| `smoke_close.glsl` | 0.45s (`@overlay`) | Smoke rises as the window leaves. Because of `@overlay`, the clock is Hyprland's own `windowsOut` (about 0.2s), so the effect is shorter than the declared duration. |
+| `wobble_move.glsl` | `@settle` | Movement wobble with a decaying tail. |
+
+### Random close
+
+`exit_random.glsl` contains all 12 close effects in one file and picks one from
+`seed` + `window_rect`, which is stable for the whole animation but can repeat
+for the same window at the same position. For true per-open randomness use
+[`extras/random-close.lua`](extras/random-close.lua): when a window opens it
+adds a concrete `shader_close` tag, avoiding the previous pick. It requires a
+default close tag of the form
+`shader_close_default:<dir>/exit_random.glsl@<seconds>` (HyprWindowShade-GUI
+writes this) and reuses that duration; windows with a class-specific close tag
+are left alone. Paste it after the GUI-managed block in `hyprland.lua`.
+
 ## Window shaders (ported from Umbriel)
 
 Permanent effects over the window content. They need `tex`, plus `time` when animated.
@@ -199,6 +300,8 @@ One-shot animations driven by `progress`. Every `_close` reaches alpha 0 at
 
 ---
 
+## Credits and licence
+
 These shaders are adapted from the
 [community Umbriel collection](https://github.com/noctalia-dev/community-umbriel-shaders)
 at commit `5f19b06`. Umbriel uses its own effect API, so each file was ported to
@@ -210,3 +313,15 @@ each file as `+1` for `_open` and `-1` for `_close`. There is no theme palette
 or audio on this side, so palette-driven shaders fall back to their own colours
 and the audio ones were left out. See `CREDITS.md` for authors, and `LICENSES/`
 for the MIT notices.
+
+For the LinuxDotFile additions:
+
+- `exit_*.glsl` are ported from [kadaliao/exit](https://github.com/kadaliao/exit)
+  (MIT, see `LICENSES/kadaliao-MIT.txt`).
+- `dissolve_open.glsl`, `reading_mode.glsl`, `smoke_close.glsl` and
+  `wobble_move.glsl` come from the
+  [HyprWindowShade-GUI examples](https://github.com/ManofJELLO/HyprWindowShade-GUI/tree/main/examples/shaders)
+  (MIT, see `LICENSES/HyprWindowShade-GUI-MIT.txt`).
+- The remaining added shaders were written for
+  [pingod/LinuxDotFile](https://github.com/pingod/LinuxDotFile) and are released
+  under this repository's MIT licence.
