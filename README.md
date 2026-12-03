@@ -39,7 +39,7 @@ directives in the comments. hyprshade only supplies `time`, so these need the
 plugin.
 
 - **motion/wobble.glsl** — jelly deformation while a window is moved or resized, jiggling for 0.6s after it stops. Amplitude follows the gesture speed.
-- **motion/pulse.glsl** — one-shot flash on focus, unfocus and urgent. Lift, dip and a red wash.
+- **motion/state-pulse.glsl** — one-shot flash on focus, unfocus and urgent. Lift, dip and a red wash.
 - **layers/rofi_open.glsl** — panel scales up with a decaying sideways wobble.
 - **layers/rofi_close.glsl** — panel drifts up and dissolves into grains.
 
@@ -171,7 +171,7 @@ pixel-by-pixel visual shoot-out. Effects that were not picked are kept in
 | Open sparkle | `transitions/exit_glint.glsl`, `transitions/exit_sparkle.glsl`, `transitions/magic_open.glsl`, `transitions/petal-gather_open.glsl`, `transitions/crystal-assembly_open.glsl` | `exit_glint` (light) / `exit_sparkle` (dense) | Different materials; not duplicates. |
 | Move wobble | `motion/wobble.glsl`, `alternatives/wobble_move.glsl` | `wobble` | Full gesture model with settle; `wobble_move` is a small example. |
 | Velocity smear | `motion/move_motion.glsl`, `motion/workspace_slide.glsl` | both | Nearly the same code with different slots: omni-directional move versus horizontal workspace switch. |
-| Focus / urgency | `motion/pulse.glsl`, `alternatives/focus_glow.glsl`, `alternatives/urgent_pulse.glsl` | `pulse` | One file covers focus, unfocus and urgent; the others are single-purpose. |
+| Focus / urgency | `motion/state-pulse.glsl`, `alternatives/focus_glow.glsl`, `alternatives/urgent_pulse.glsl` | `state-pulse` | One file covers focus, unfocus and urgent; the others are single-purpose. |
 | Unfocused look | `window/inactive_frost.glsl`, `alternatives/focus-desaturation_inactive.glsl`, `alternatives/ink-drain_inactive.glsl`, `motion/ink-fade_inactive.glsl` | `inactive_frost` (persistent) / `ink-fade_inactive` (one-shot) | Different slots, can coexist. |
 | Persistent CRT | `alternatives/crt.glsl`, `window/crt_toggle.glsl`, `window/scanlines.glsl` | `crt_toggle` | Adjustable scanlines, aberration and vignette; `crt` is a fixed preset. |
 | Reading / paper | `window/reading_mode.glsl`, `alternatives/adaptive-text-v4.glsl`, `window/parchment.glsl`, `window/parchment-dark.glsl`, `window/paper-content.glsl` | `reading_mode` | Purpose-built warm paper dim; the rest are decorative. |

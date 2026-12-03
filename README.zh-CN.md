@@ -42,7 +42,7 @@ HyprWindowShade-GUI 扫描 shader 目录时会向下走一层，所以可以把 
 hyprshade 只提供 `time`，所以这些必须用插件。
 
 - **motion/wobble.glsl** — 移动或缩放窗口时的果冻形变，停下后再抖动 0.6 秒；幅度跟随手势速度。
-- **motion/pulse.glsl** — 聚焦、失焦、紧急状态时的一次性闪光：抬升、下沉与红色浸染。
+- **motion/state-pulse.glsl** — 聚焦、失焦、紧急状态时的一次性闪光：抬升、下沉与红色浸染。
 - **layers/rofi_open.glsl** — 面板放大出现，带逐渐衰减的横向晃动。
 - **layers/rofi_close.glsl** — 面板上浮并碎成颗粒消散。
 
@@ -164,7 +164,7 @@ GLSL ES 3.20 移植。关窗着色器都处理了快照坐标：Hyprland 的关�
 | 开窗闪光 | `transitions/exit_glint.glsl`、`transitions/exit_sparkle.glsl`、`transitions/magic_open.glsl`、`transitions/petal-gather_open.glsl`、`transitions/crystal-assembly_open.glsl` | `exit_glint`（轻）/ `exit_sparkle`（密） | 材质不同，不算重复。 |
 | 移动果冻 | `motion/wobble.glsl`、`alternatives/wobble_move.glsl` | `wobble` | 完整手势模型带尾振；`wobble_move` 是小示例。 |
 | 速度拖影 | `motion/move_motion.glsl`、`motion/workspace_slide.glsl` | 两个都留 | 代码几乎相同但槽位不同：全向移动 vs 横向切工作区。 |
-| 聚焦/紧急 | `motion/pulse.glsl`、`alternatives/focus_glow.glsl`、`alternatives/urgent_pulse.glsl` | `pulse` | 一个文件覆盖聚焦、失焦、紧急；另外两个是单一用途。 |
+| 聚焦/紧急 | `motion/state-pulse.glsl`、`alternatives/focus_glow.glsl`、`alternatives/urgent_pulse.glsl` | `state-pulse` | 一个文件覆盖聚焦、失焦、紧急；另外两个是单一用途。 |
 | 未聚焦观感 | `window/inactive_frost.glsl`、`alternatives/focus-desaturation_inactive.glsl`、`alternatives/ink-drain_inactive.glsl`、`motion/ink-fade_inactive.glsl` | `inactive_frost`（常驻）/ `ink-fade_inactive`（一次性） | 槽位不同，可共存。 |
 | 常驻 CRT | `alternatives/crt.glsl`、`window/crt_toggle.glsl`、`window/scanlines.glsl` | `crt_toggle` | 扫描线、色差、暗角都可调；`crt` 是固定预设。 |
 | 阅读/纸面 | `window/reading_mode.glsl`、`alternatives/adaptive-text-v4.glsl`、`window/parchment.glsl`、`window/parchment-dark.glsl`、`window/paper-content.glsl` | `reading_mode` | 专为阅读做的暖纸压暗；其余偏装饰。 |
