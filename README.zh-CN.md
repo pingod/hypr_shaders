@@ -21,6 +21,7 @@
 | `motion/` | 移动、缩放、聚焦、失焦与紧急状态动画。 |
 | `layers/` | 图层表面（bar、dock、rofi、面板）的过渡动画。 |
 | `border/` | 边框着色器（需要 [HyprWindowShade#9](https://github.com/ManofJELLO/HyprWindowShade/pull/9)）。 |
+| `alternatives/` | 相似效果里的落选版本，留作备选。 |
 | `extras/` | 随机关窗的 Lua 助手。 |
 
 HyprWindowShade-GUI 扫描 shader 目录时会向下走一层，所以可以把 `shader_dir`
@@ -77,8 +78,8 @@ https://www.reddit.com/r/unixporn/comments/1qrb0v3/oc_i_made_a_glsl_shaderbased_
 | 文件 | 效果 |
 |---|---|
 | `window/inactive_frost.glsl` | 未聚焦窗口轻微模糊并压暗；模糊半径是 `@param`。 |
-| `motion/focus_glow.glsl` | 窗口获得焦点时短暂亮起暖色边缘光；颜色是 `@color`。 |
-| `motion/urgent_pulse.glsl` | 紧急窗口的红色脉冲（1.8s）；颜色是 `@color`。 |
+| `alternatives/focus_glow.glsl` | 窗口获得焦点时短暂亮起暖色边缘光；颜色是 `@color`。 |
+| `alternatives/urgent_pulse.glsl` | 紧急窗口的红色脉冲（1.8s）；颜色是 `@color`。 |
 | `window/pixelate_privacy.glsl` | 可切换的隐私像素化（`@param` 块大小）。 |
 | `window/crt_toggle.glsl` | 可切换的 CRT 观感：扫描线、色差与暗角。 |
 | `window/night_warm.glsl` | 可切换的暖色偏移，可调色温与亮度。 |
@@ -126,10 +127,10 @@ GLSL ES 3.20 移植。关窗着色器都处理了快照坐标：Hyprland 的关�
 
 | 文件 | 时长 | 效果 |
 |---|---|---|
-| `transitions/dissolve_open.glsl` | 0.40s | 块状噪声揭开（和 `open_dissolve` 是不同手感）。 |
+| `alternatives/dissolve_open.glsl` | 0.40s | 块状噪声揭开（和 `open_dissolve` 是不同手感）。 |
 | `window/reading_mode.glsl` | — | 常驻的低饱和、纸面感阅读模式。 |
 | `transitions/smoke_close.glsl` | 0.45s（`@overlay`） | 烟雾上升，送走窗口。因为带 `@overlay`，实际时钟是 Hyprland 自己的 `windowsOut`（约 0.2s），所以比声明时长短。 |
-| `motion/wobble_move.glsl` | `@settle` | 移动时的晃动，尾部逐渐衰减。 |
+| `alternatives/wobble_move.glsl` | `@settle` | 移动时的晃动，尾部逐渐衰减。 |
 
 ### 随机关窗
 
@@ -146,27 +147,27 @@ GLSL ES 3.20 移植。关窗着色器都处理了快照坐标：Hyprland 的关�
 
 不少效果覆盖同一个时机（开窗、关窗、移动、聚焦）。没有两个 `.glsl` 的代码体是完全相同的，
 但下面这些家族已经接近到通常只需要留一个。推荐偏向实现更完整、且在 LinuxDotFile 里
-逐帧实测过的版本；这不是逐像素的视觉横评。
+逐帧实测过的版本；这不是逐像素的视觉横评。落选版本都放在 `alternatives/`。
 
 | 时机 | 候选 | 推荐 | 理由 |
 |---|---|---|---|
-| 开窗噪声溶解 | `transitions/open_dissolve.glsl`、`transitions/dissolve_open.glsl` | `open_dissolve` | 与 `close_dissolve` 成对；`dissolve_open` 多一个柔边参数，可作备选。 |
-| CRT 关机 | `transitions/exit_oldtv.glsl`、`transitions/old-tv_close.glsl` + `transitions/old-tv_open.glsl` | `exit_oldtv` | 逐帧实测；压成亮线再缩成光点，干净。 |
-| 数字故障 | `transitions/exit_glitch.glsl`、`transitions/glitch_close.glsl` + `transitions/glitch_open.glsl` | `exit_glitch` | 撕裂与 RGB 分离更丰富。 |
-| 玻璃碎裂 | `transitions/exit_shatter.glsl`、`transitions/shattered-glass_close.glsl` + `transitions/shattered-glass_open.glsl` | `exit_shatter` | 碎片翻滚更有纵深；另一个是不同裂纹图。 |
-| 漩涡/黑洞 | `transitions/exit_black_hole.glsl`、`transitions/void_close.glsl` + `transitions/void_open.glsl` | `exit_black_hole` | 旋拧更强；`void` 是紫色漩涡并带开窗半边。 |
-| 火焰 | `transitions/exit_burn.glsl`、`transitions/flame-grilled_close.glsl` + `transitions/flame-grilled_open.glsl` | `exit_burn` | 焦边与火星；`flame-grilled` 是火焰扫过。 |
-| 融化/滴落 | `transitions/exit_melt.glsl`、`transitions/wet-paint_close.glsl` + `transitions/wet-paint_open.glsl` | `exit_melt` | 蜡状融化；`wet-paint` 是颜料流。 |
-| 揭角/纸张 | `transitions/exit_sticker_peel.glsl`、`transitions/paper-animation_close.glsl` + `transitions/paper-animation_open.glsl` | `exit_sticker_peel` | 卷角更明确；`paper-animation` 是纸揉皱。 |
-| 爆散 | `transitions/exit_confetti.glsl`、`transitions/paint-burst_close.glsl` | `exit_confetti` | 粒子更多；`paint-burst` 是干刷颜料。 |
+| 开窗噪声溶解 | `transitions/open_dissolve.glsl`、`alternatives/dissolve_open.glsl` | `open_dissolve` | 与 `close_dissolve` 成对；`dissolve_open` 多一个柔边参数，可作备选。 |
+| CRT 关机 | `transitions/exit_oldtv.glsl`、`alternatives/old-tv_close.glsl` + `alternatives/old-tv_open.glsl` | `exit_oldtv` | 逐帧实测；压成亮线再缩成光点，干净。 |
+| 数字故障 | `transitions/exit_glitch.glsl`、`alternatives/glitch_close.glsl` + `alternatives/glitch_open.glsl` | `exit_glitch` | 撕裂与 RGB 分离更丰富。 |
+| 玻璃碎裂 | `transitions/exit_shatter.glsl`、`alternatives/shattered-glass_close.glsl` + `alternatives/shattered-glass_open.glsl` | `exit_shatter` | 碎片翻滚更有纵深；另一个是不同裂纹图。 |
+| 漩涡/黑洞 | `transitions/exit_black_hole.glsl`、`alternatives/void_close.glsl` + `alternatives/void_open.glsl` | `exit_black_hole` | 旋拧更强；`void` 是紫色漩涡并带开窗半边。 |
+| 火焰 | `transitions/exit_burn.glsl`、`alternatives/flame-grilled_close.glsl` + `alternatives/flame-grilled_open.glsl` | `exit_burn` | 焦边与火星；`flame-grilled` 是火焰扫过。 |
+| 融化/滴落 | `transitions/exit_melt.glsl`、`alternatives/wet-paint_close.glsl` + `alternatives/wet-paint_open.glsl` | `exit_melt` | 蜡状融化；`wet-paint` 是颜料流。 |
+| 揭角/纸张 | `transitions/exit_sticker_peel.glsl`、`alternatives/paper-animation_close.glsl` + `alternatives/paper-animation_open.glsl` | `exit_sticker_peel` | 卷角更明确；`paper-animation` 是纸揉皱。 |
+| 爆散 | `transitions/exit_confetti.glsl`、`alternatives/paint-burst_close.glsl` | `exit_confetti` | 粒子更多；`paint-burst` 是干刷颜料。 |
 | 消散 | `transitions/exit_dust.glsl`、`transitions/petal-scatter_close.glsl` | 都行 | 灰烬与花瓣材质不同，按喜好选。 |
 | 开窗闪光 | `transitions/exit_glint.glsl`、`transitions/exit_sparkle.glsl`、`transitions/magic_open.glsl`、`transitions/petal-gather_open.glsl`、`transitions/crystal-assembly_open.glsl` | `exit_glint`（轻）/ `exit_sparkle`（密） | 材质不同，不算重复。 |
-| 移动果冻 | `motion/wobble.glsl`、`motion/wobble_move.glsl` | `wobble` | 完整手势模型带尾振；`wobble_move` 是小示例。 |
+| 移动果冻 | `motion/wobble.glsl`、`alternatives/wobble_move.glsl` | `wobble` | 完整手势模型带尾振；`wobble_move` 是小示例。 |
 | 速度拖影 | `motion/move_motion.glsl`、`motion/workspace_slide.glsl` | 两个都留 | 代码几乎相同但槽位不同：全向移动 vs 横向切工作区。 |
-| 聚焦/紧急 | `motion/pulse.glsl`、`motion/focus_glow.glsl`、`motion/urgent_pulse.glsl` | `pulse` | 一个文件覆盖聚焦、失焦、紧急；另外两个是单一用途。 |
-| 未聚焦观感 | `window/inactive_frost.glsl`、`motion/focus-desaturation_inactive.glsl`、`motion/ink-drain_inactive.glsl`、`motion/ink-fade_inactive.glsl` | `inactive_frost`（常驻）/ `ink-fade_inactive`（一次性） | 槽位不同，可共存。 |
-| 常驻 CRT | `window/crt.glsl`、`window/crt_toggle.glsl`、`window/scanlines.glsl` | `crt_toggle` | 扫描线、色差、暗角都可调；`crt` 是固定预设。 |
-| 阅读/纸面 | `window/reading_mode.glsl`、`window/adaptive-text-v4.glsl`、`window/parchment.glsl`、`window/parchment-dark.glsl`、`window/paper-content.glsl` | `reading_mode` | 专为阅读做的暖纸压暗；其余偏装饰。 |
+| 聚焦/紧急 | `motion/pulse.glsl`、`alternatives/focus_glow.glsl`、`alternatives/urgent_pulse.glsl` | `pulse` | 一个文件覆盖聚焦、失焦、紧急；另外两个是单一用途。 |
+| 未聚焦观感 | `window/inactive_frost.glsl`、`alternatives/focus-desaturation_inactive.glsl`、`alternatives/ink-drain_inactive.glsl`、`motion/ink-fade_inactive.glsl` | `inactive_frost`（常驻）/ `ink-fade_inactive`（一次性） | 槽位不同，可共存。 |
+| 常驻 CRT | `alternatives/crt.glsl`、`window/crt_toggle.glsl`、`window/scanlines.glsl` | `crt_toggle` | 扫描线、色差、暗角都可调；`crt` 是固定预设。 |
+| 阅读/纸面 | `window/reading_mode.glsl`、`alternatives/adaptive-text-v4.glsl`、`window/parchment.glsl`、`window/parchment-dark.glsl`、`window/paper-content.glsl` | `reading_mode` | 专为阅读做的暖纸压暗；其余偏装饰。 |
 | 图层过渡 | `layers/layer_fade_*.glsl`、`layers/panel-glide_*.glsl`、`layers/panel-slide_*.glsl`、`layers/rofi_*.glsl`、`layers/accordion-slam_*.glsl`、`layers/hologram-boot_*.glsl` | `layer_fade`（最简）/ `panel-glide`（最快） | 观感不同，不算重复。 |
 | 随机关窗 | `transitions/exit_random.glsl` + `extras/random-close.lua` | 两个配合 | shader 是兜底选片；Lua 助手才是每次打开真随机。 |
 
@@ -176,11 +177,11 @@ GLSL ES 3.20 移植。关窗着色器都处理了快照坐标：Hyprland 的关�
 
 | 文件 | 效果 |
 |---|---|
-| `window/adaptive-text-v4.glsl` | 实验性的内容自适应对比度处理。 |
+| `alternatives/adaptive-text-v4.glsl` | 实验性的内容自适应对比度处理。 |
 | `window/autumn-leaves.glsl` | 窗口内容上飘落秋叶。 |
 | `window/beach-surf-overlay.glsl` | 海滩冲浪边框的内半部分，保留向内的装饰。 |
 | `window/cartoon-chase-overlay.glsl` | 卡通追逐边框的内半部分，保留向内的装饰。 |
-| `window/crt.glsl` | CRT 风格的窗口画面处理。 |
+| `alternatives/crt.glsl` | CRT 风格的窗口画面处理。 |
 | `window/dappled-light.glsl` | 叶影在窗口内容上摇曳，暖光从缝隙间柔和透下。 |
 | `window/diya-glow-overlay.glsl` | 油灯边框的向内一半：小陶灯、彩色闪光与柔和光晕。 |
 | `window/faerie-magic-overlay.glsl` | 仙灵魔法边框的内半部分，保留向内的装饰。 |
@@ -282,38 +283,38 @@ GLSL ES 3.20 移植。关窗着色器都处理了快照坐标：Hyprland 的关�
 | `transitions/cloud-puff_open.glsl` | 快速向外翻涌的云团，用于开关窗。 |
 | `transitions/crescent-reveal_open.glsl` | 左下角燃起南瓜火，向右上烧出窗口。 |
 | `transitions/crystal-assembly_open.glsl` | 交错的水晶格移动到位，青色与黄铜色接缝在窗口组装完成时消失。 |
-| `transitions/flame-grilled_close.glsl` | 开窗时高耸滚动的火焰向下扫过，留下窗口。 |
-| `transitions/flame-grilled_open.glsl` | 开窗时高耸滚动的火焰向下扫过，留下窗口。 |
-| `motion/focus-desaturation_inactive.glsl` | 焦点变化时短暂褪色，并附带 20% 的原生未聚焦变暗。 |
+| `alternatives/flame-grilled_close.glsl` | 开窗时高耸滚动的火焰向下扫过，留下窗口。 |
+| `alternatives/flame-grilled_open.glsl` | 开窗时高耸滚动的火焰向下扫过，留下窗口。 |
+| `alternatives/focus-desaturation_inactive.glsl` | 焦点变化时短暂褪色，并附带 20% 的原生未聚焦变暗。 |
 | `transitions/fractal-bloom_close.glsl` | 窗口通过镜像万花筒曼陀罗出现与消失。 |
 | `transitions/fractal-bloom_open.glsl` | 窗口通过镜像万花筒曼陀罗出现与消失。 |
 | `transitions/ghostly-tear-wave_close.glsl` | 从窗口中心附近一条不平整的水平线开始揭开。 |
 | `transitions/ghostly-tear-wave_open.glsl` | 从窗口中心附近一条不平整的水平线开始揭开。 |
-| `transitions/glitch_close.glsl` | 通过位移的数字带、交错块与 RGB 分离，让窗口振动着出现。 |
-| `transitions/glitch_open.glsl` | 通过位移的数字带、交错块与 RGB 分离，让窗口振动着出现。 |
+| `alternatives/glitch_close.glsl` | 通过位移的数字带、交错块与 RGB 分离，让窗口振动着出现。 |
+| `alternatives/glitch_open.glsl` | 通过位移的数字带、交错块与 RGB 分离，让窗口振动着出现。 |
 | `layers/hologram-boot_close.glsl` | 图层表面以交错的青色条带启动，并带横向故障偏移。 |
 | `layers/hologram-boot_open.glsl` | 图层表面以交错的青色条带启动，并带横向故障偏移。 |
-| `motion/ink-drain_inactive.glsl` | 暗色、去饱和的斜向扫过，只影响正在失去焦点的窗口。 |
+| `alternatives/ink-drain_inactive.glsl` | 暗色、去饱和的斜向扫过，只影响正在失去焦点的窗口。 |
 | `motion/ink-fade_inactive.glsl` | 笔刷质感的冷色去饱和短暂扫过失焦窗口。 |
 | `transitions/kzzzt-close_close.glsl` | 关窗时把窗口自身颜色过驱成荧光并撕成条带，再像保险丝一样爆掉，伴随一次过曝闪光与最亮像素的短暂余晖。 |
 | `transitions/kzzzt-open_open.glsl` | 开窗时用一帧过曝的撕裂画面把窗口击出，再通过位移带与荧光辉光抖动进入，边缘电路轨迹闪亮后稳定。 |
 | `transitions/magic_close.glsl` | 紫色烟雾中显现窗口，周围漂浮金色四角星。 |
 | `transitions/magic_open.glsl` | 紫色烟雾中显现窗口，周围漂浮金色四角星。 |
-| `transitions/old-tv_close.glsl` | 关窗时画面压成水平荧光线，再亮起中心的一次眨眼，停留片刻后熄灭。 |
-| `transitions/old-tv_open.glsl` | 关窗时画面压成水平荧光线，再亮起中心的一次眨眼，停留片刻后熄灭。 |
-| `transitions/paint-burst_close.glsl` | 关窗时碎成斜向干刷颜料岛，带品红与青色边缘。 |
+| `alternatives/old-tv_close.glsl` | 关窗时画面压成水平荧光线，再亮起中心的一次眨眼，停留片刻后熄灭。 |
+| `alternatives/old-tv_open.glsl` | 关窗时画面压成水平荧光线，再亮起中心的一次眨眼，停留片刻后熄灭。 |
+| `alternatives/paint-burst_close.glsl` | 关窗时碎成斜向干刷颜料岛，带品红与青色边缘。 |
 | `layers/panel-glide_close.glsl` | 图层表面出现或消失时的短垂直滑动与淡出。 |
 | `layers/panel-glide_open.glsl` | 图层表面出现或消失时的短垂直滑动与淡出。 |
 | `layers/panel-slide_close.glsl` | 面板滑到清晰的黄铜揭示条后，条上点缀青色齿。 |
 | `layers/panel-slide_open.glsl` | 面板滑到清晰的黄铜揭示条后，条上点缀青色齿。 |
-| `transitions/paper-animation_close.glsl` | 开窗时纸张落下展开，关窗时揉皱并落下。 |
-| `transitions/paper-animation_open.glsl` | 开窗时纸张落下展开，关窗时揉皱并落下。 |
+| `alternatives/paper-animation_close.glsl` | 开窗时纸张落下展开，关窗时揉皱并落下。 |
+| `alternatives/paper-animation_open.glsl` | 开窗时纸张落下展开，关窗时揉皱并落下。 |
 | `transitions/petal-gather_open.glsl` | 一阵奶油、粉色与丁香色的花瓣风，沿出现窗口的边缘聚拢。 |
 | `transitions/petal-scatter_close.glsl` | 一阵风把花瓣从后退的窗口边缘剥离，并带过清空后的空间。 |
 | `transitions/reveal_close.glsl` | 打包的开关窗揭示动画。 |
 | `transitions/reveal_open.glsl` | 打包的开关窗揭示动画。 |
-| `transitions/shattered-glass_close.glsl` | 开窗时重组不规则裂纹图。 |
-| `transitions/shattered-glass_open.glsl` | 开窗时重组不规则裂纹图。 |
+| `alternatives/shattered-glass_close.glsl` | 开窗时重组不规则裂纹图。 |
+| `alternatives/shattered-glass_open.glsl` | 开窗时重组不规则裂纹图。 |
 | `motion/signal-break_inactive.glsl` | 失焦窗口碎成粗像素、位移条与分离颜色；新聚焦的窗口保持清晰。 |
 | `transitions/sky-manipulation_close.glsl` | 弯曲起伏的空间褶皱扫过窗口，关窗时吞没、开窗时展开，带色差折痕与发光应变线。 |
 | `transitions/sky-manipulation_open.glsl` | 弯曲起伏的空间褶皱扫过窗口，关窗时吞没、开窗时展开，带色差折痕与发光应变线。 |
@@ -323,13 +324,13 @@ GLSL ES 3.20 移植。关窗着色器都处理了快照坐标：Hyprland 的关�
 | `transitions/triangle-flaps_open.glsl` | 等边三角形交替上下指向。 |
 | `transitions/vhs_close.glsl` | 通过水平磁带拉伸、滚动跟踪误差、扫描线、噪点与色彩溢出引入窗口。 |
 | `transitions/vhs_open.glsl` | 通过水平磁带拉伸、滚动跟踪误差、扫描线、噪点与色彩溢出引入窗口。 |
-| `transitions/void_close.glsl` | 在黑色核心周围长出宽阔的紫色漩涡，释放扭曲的窗口。 |
-| `transitions/void_open.glsl` | 在黑色核心周围长出宽阔的紫色漩涡，释放扭曲的窗口。 |
+| `alternatives/void_close.glsl` | 在黑色核心周围长出宽阔的紫色漩涡，释放扭曲的窗口。 |
+| `alternatives/void_open.glsl` | 在黑色核心周围长出宽阔的紫色漩涡，释放扭曲的窗口。 |
 | `transitions/water-conjure_close.glsl` | 水滴落下、水柱升起、泡沫边框向内填满；关窗时倒放成一滩水。 |
 | `transitions/water-conjure_open.glsl` | 水滴落下、水柱升起、泡沫边框向内填满；关窗时倒放成一滩水。 |
 | `transitions/water-splash_close.glsl` | 俯视视角的水滴冲击，用于关窗。 |
-| `transitions/wet-paint_close.glsl` | 长而不均匀的颜料流沿窗口流下。 |
-| `transitions/wet-paint_open.glsl` | 长而不均匀的颜料流沿窗口流下。 |
+| `alternatives/wet-paint_close.glsl` | 长而不均匀的颜料流沿窗口流下。 |
+| `alternatives/wet-paint_open.glsl` | 长而不均匀的颜料流沿窗口流下。 |
 | `transitions/wobbly-lifecycle_close.glsl` | 弹性薄片变形，用于开关窗。 |
 | `transitions/wobbly-lifecycle_open.glsl` | 弹性薄片变形，用于开关窗。 |
 | `motion/wobbly-move_move.glsl` | 动画移动、缩放与布局变化时的弹性变形。 |
@@ -352,7 +353,7 @@ Umbriel 部分改编自
 
 - `exit_*.glsl` 移植自 [kadaliao/exit](https://github.com/kadaliao/exit)（MIT，
   见 `LICENSES/kadaliao-MIT.txt`）。
-- `transitions/dissolve_open.glsl`、`window/reading_mode.glsl`、`transitions/smoke_close.glsl`、`motion/wobble_move.glsl`
+- `alternatives/dissolve_open.glsl`、`window/reading_mode.glsl`、`transitions/smoke_close.glsl`、`alternatives/wobble_move.glsl`
   来自 [HyprWindowShade-GUI 示例](https://github.com/ManofJELLO/HyprWindowShade-GUI/tree/main/examples/shaders)
   （MIT，见 `LICENSES/HyprWindowShade-GUI-MIT.txt`）。
 - 其余新增着色器为 [pingod/LinuxDotFile](https://github.com/pingod/LinuxDotFile)

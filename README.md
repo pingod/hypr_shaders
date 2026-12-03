@@ -16,6 +16,7 @@ place them in your ~/.config/hypr/shaders location.
 | `motion/` | Move, resize, focus, unfocus and urgency animations. |
 | `layers/` | Layer-shell transitions (bar, dock, rofi, panels). |
 | `border/` | Border shaders (need [HyprWindowShade#9](https://github.com/ManofJELLO/HyprWindowShade/pull/9)). |
+| `alternatives/` | Runners-up from the similarity list, kept for reference. |
 | `extras/` | The random-close Lua helper. |
 
 HyprWindowShade-GUI scans the shader folder one level deep, so `shader_dir` can
@@ -78,8 +79,8 @@ These are meant to stay on a window (or be toggled with a key).
 | File | What it does |
 |---|---|
 | `window/inactive_frost.glsl` | Slight blur and dim on unfocused windows; blur radius is a `@param`. |
-| `motion/focus_glow.glsl` | Brief warm edge glow when a window gains focus; colour is a `@color`. |
-| `motion/urgent_pulse.glsl` | Red pulse for an urgent window (1.8s); colour is a `@color`. |
+| `alternatives/focus_glow.glsl` | Brief warm edge glow when a window gains focus; colour is a `@color`. |
+| `alternatives/urgent_pulse.glsl` | Red pulse for an urgent window (1.8s); colour is a `@color`. |
 | `window/pixelate_privacy.glsl` | Toggleable privacy pixelation (`@param` block size). |
 | `window/crt_toggle.glsl` | Toggleable CRT look: scanlines, chromatic aberration and vignette. |
 | `window/night_warm.glsl` | Toggleable warm colour shift with adjustable warmth and brightness. |
@@ -129,10 +130,10 @@ Taken from the
 
 | File | Duration | What it does |
 |---|---|---|
-| `transitions/dissolve_open.glsl` | 0.40s | Blocky noise reveal (a different flavour from `open_dissolve`). |
+| `alternatives/dissolve_open.glsl` | 0.40s | Blocky noise reveal (a different flavour from `open_dissolve`). |
 | `window/reading_mode.glsl` | — | Persistent low-saturation, paper-like reading treatment. |
 | `transitions/smoke_close.glsl` | 0.45s (`@overlay`) | Smoke rises as the window leaves. Because of `@overlay`, the clock is Hyprland's own `windowsOut` (about 0.2s), so the effect is shorter than the declared duration. |
-| `motion/wobble_move.glsl` | `@settle` | Movement wobble with a decaying tail. |
+| `alternatives/wobble_move.glsl` | `@settle` | Movement wobble with a decaying tail. |
 
 ### Random close
 
@@ -152,27 +153,28 @@ Many effects cover the same moment (open, close, move, focus). No two `.glsl`
 bodies are exact duplicates, but these families are close enough that one is
 usually enough. The picks favour the more complete implementation and the
 effects tested frame by frame in the LinuxDotFile set; this is not a
-pixel-by-pixel visual shoot-out.
+pixel-by-pixel visual shoot-out. Effects that were not picked are kept in
+`alternatives/`.
 
 | Moment | Candidates | Pick | Why |
 |---|---|---|---|
-| Open dissolve | `transitions/open_dissolve.glsl`, `transitions/dissolve_open.glsl` | `open_dissolve` | Pairs with `close_dissolve`; `dissolve_open` adds a softness knob as an alternative. |
-| CRT power-off | `transitions/exit_oldtv.glsl`, `transitions/old-tv_close.glsl` + `transitions/old-tv_open.glsl` | `exit_oldtv` | Verified frame by frame; clean line-to-dot collapse. |
-| Digital glitch | `transitions/exit_glitch.glsl`, `transitions/glitch_close.glsl` + `transitions/glitch_open.glsl` | `exit_glitch` | Richer tearing and RGB separation. |
-| Shatter | `transitions/exit_shatter.glsl`, `transitions/shattered-glass_close.glsl` + `transitions/shattered-glass_open.glsl` | `exit_shatter` | Shards tumble with more depth; the other is a different fracture map. |
-| Vortex | `transitions/exit_black_hole.glsl`, `transitions/void_close.glsl` + `transitions/void_open.glsl` | `exit_black_hole` | Stronger twist; `void` is a violet vortex with an open half. |
-| Fire | `transitions/exit_burn.glsl`, `transitions/flame-grilled_close.glsl` + `transitions/flame-grilled_open.glsl` | `exit_burn` | Charred edges and sparks; `flame-grilled` sweeps flames. |
-| Melt / drip | `transitions/exit_melt.glsl`, `transitions/wet-paint_close.glsl` + `transitions/wet-paint_open.glsl` | `exit_melt` | Wax-like melt; `wet-paint` is paint streams. |
-| Peel / paper | `transitions/exit_sticker_peel.glsl`, `transitions/paper-animation_close.glsl` + `transitions/paper-animation_open.glsl` | `exit_sticker_peel` | Clearer curled corner; `paper-animation` scrunches a sheet. |
-| Burst | `transitions/exit_confetti.glsl`, `transitions/paint-burst_close.glsl` | `exit_confetti` | More particles; `paint-burst` is dry-brush pigment. |
+| Open dissolve | `transitions/open_dissolve.glsl`, `alternatives/dissolve_open.glsl` | `open_dissolve` | Pairs with `close_dissolve`; `dissolve_open` adds a softness knob as an alternative. |
+| CRT power-off | `transitions/exit_oldtv.glsl`, `alternatives/old-tv_close.glsl` + `alternatives/old-tv_open.glsl` | `exit_oldtv` | Verified frame by frame; clean line-to-dot collapse. |
+| Digital glitch | `transitions/exit_glitch.glsl`, `alternatives/glitch_close.glsl` + `alternatives/glitch_open.glsl` | `exit_glitch` | Richer tearing and RGB separation. |
+| Shatter | `transitions/exit_shatter.glsl`, `alternatives/shattered-glass_close.glsl` + `alternatives/shattered-glass_open.glsl` | `exit_shatter` | Shards tumble with more depth; the other is a different fracture map. |
+| Vortex | `transitions/exit_black_hole.glsl`, `alternatives/void_close.glsl` + `alternatives/void_open.glsl` | `exit_black_hole` | Stronger twist; `void` is a violet vortex with an open half. |
+| Fire | `transitions/exit_burn.glsl`, `alternatives/flame-grilled_close.glsl` + `alternatives/flame-grilled_open.glsl` | `exit_burn` | Charred edges and sparks; `flame-grilled` sweeps flames. |
+| Melt / drip | `transitions/exit_melt.glsl`, `alternatives/wet-paint_close.glsl` + `alternatives/wet-paint_open.glsl` | `exit_melt` | Wax-like melt; `wet-paint` is paint streams. |
+| Peel / paper | `transitions/exit_sticker_peel.glsl`, `alternatives/paper-animation_close.glsl` + `alternatives/paper-animation_open.glsl` | `exit_sticker_peel` | Clearer curled corner; `paper-animation` scrunches a sheet. |
+| Burst | `transitions/exit_confetti.glsl`, `alternatives/paint-burst_close.glsl` | `exit_confetti` | More particles; `paint-burst` is dry-brush pigment. |
 | Dissipate | `transitions/exit_dust.glsl`, `transitions/petal-scatter_close.glsl` | either | Ash versus petals — different material, pick by taste. |
 | Open sparkle | `transitions/exit_glint.glsl`, `transitions/exit_sparkle.glsl`, `transitions/magic_open.glsl`, `transitions/petal-gather_open.glsl`, `transitions/crystal-assembly_open.glsl` | `exit_glint` (light) / `exit_sparkle` (dense) | Different materials; not duplicates. |
-| Move wobble | `motion/wobble.glsl`, `motion/wobble_move.glsl` | `wobble` | Full gesture model with settle; `wobble_move` is a small example. |
+| Move wobble | `motion/wobble.glsl`, `alternatives/wobble_move.glsl` | `wobble` | Full gesture model with settle; `wobble_move` is a small example. |
 | Velocity smear | `motion/move_motion.glsl`, `motion/workspace_slide.glsl` | both | Nearly the same code with different slots: omni-directional move versus horizontal workspace switch. |
-| Focus / urgency | `motion/pulse.glsl`, `motion/focus_glow.glsl`, `motion/urgent_pulse.glsl` | `pulse` | One file covers focus, unfocus and urgent; the others are single-purpose. |
-| Unfocused look | `window/inactive_frost.glsl`, `motion/focus-desaturation_inactive.glsl`, `motion/ink-drain_inactive.glsl`, `motion/ink-fade_inactive.glsl` | `inactive_frost` (persistent) / `ink-fade_inactive` (one-shot) | Different slots, can coexist. |
-| Persistent CRT | `window/crt.glsl`, `window/crt_toggle.glsl`, `window/scanlines.glsl` | `crt_toggle` | Adjustable scanlines, aberration and vignette; `crt` is a fixed preset. |
-| Reading / paper | `window/reading_mode.glsl`, `window/adaptive-text-v4.glsl`, `window/parchment.glsl`, `window/parchment-dark.glsl`, `window/paper-content.glsl` | `reading_mode` | Purpose-built warm paper dim; the rest are decorative. |
+| Focus / urgency | `motion/pulse.glsl`, `alternatives/focus_glow.glsl`, `alternatives/urgent_pulse.glsl` | `pulse` | One file covers focus, unfocus and urgent; the others are single-purpose. |
+| Unfocused look | `window/inactive_frost.glsl`, `alternatives/focus-desaturation_inactive.glsl`, `alternatives/ink-drain_inactive.glsl`, `motion/ink-fade_inactive.glsl` | `inactive_frost` (persistent) / `ink-fade_inactive` (one-shot) | Different slots, can coexist. |
+| Persistent CRT | `alternatives/crt.glsl`, `window/crt_toggle.glsl`, `window/scanlines.glsl` | `crt_toggle` | Adjustable scanlines, aberration and vignette; `crt` is a fixed preset. |
+| Reading / paper | `window/reading_mode.glsl`, `alternatives/adaptive-text-v4.glsl`, `window/parchment.glsl`, `window/parchment-dark.glsl`, `window/paper-content.glsl` | `reading_mode` | Purpose-built warm paper dim; the rest are decorative. |
 | Layer transitions | `layers/layer_fade_*.glsl`, `layers/panel-glide_*.glsl`, `layers/panel-slide_*.glsl`, `layers/rofi_*.glsl`, `layers/accordion-slam_*.glsl`, `layers/hologram-boot_*.glsl` | `layer_fade` (minimal) / `panel-glide` (quick) | Different looks, not duplicates. |
 | Random close | `transitions/exit_random.glsl` + `extras/random-close.lua` | both | The shader is the fallback selector; the Lua helper gives true per-open randomness. |
 
@@ -182,11 +184,11 @@ Permanent effects over the window content. They need `tex`, plus `time` when ani
 
 | File | What it does |
 |---|---|
-| `window/adaptive-text-v4.glsl` | An experimental content-adaptive contrast treatment. |
+| `alternatives/adaptive-text-v4.glsl` | An experimental content-adaptive contrast treatment. |
 | `window/autumn-leaves.glsl` | Animated autumn leaves over window content. |
 | `window/beach-surf-overlay.glsl` | The inner-window half of the beach-surf border effect; keeps inward decoration visible. |
 | `window/cartoon-chase-overlay.glsl` | The inner-window half of the cartoon-chase border effect; keeps inward decoration visible. |
-| `window/crt.glsl` | A CRT-style treatment of the window image. |
+| `alternatives/crt.glsl` | A CRT-style treatment of the window image. |
 | `window/dappled-light.glsl` | Faint leaf shadows sway across window content, with soft warm light filtering through the gaps. |
 | `window/diya-glow-overlay.glsl` | The inward half of the Diya Lights border: small terracotta lamps and multicoloured sparkling lights, plus their soft glow. |
 | `window/faerie-magic-overlay.glsl` | The inner-window half of the faerie-magic border effect; keeps inward decoration visible. |
@@ -294,38 +296,38 @@ One-shot animations driven by `progress`. Every `_close` reaches alpha 0 at
 | `transitions/cloud-puff_open.glsl` | A quick, outward-billowing cloud puff for window opening and closing. |
 | `transitions/crescent-reveal_open.glsl` | Pumpkin fire ignites at the bottom-left and burns the window into existence toward the top-right. |
 | `transitions/crystal-assembly_open.glsl` | Staggered crystal cells travel into place, with cyan and brass seams that vanish as the window assembles. |
-| `transitions/flame-grilled_close.glsl` | Opening sweeps tall, rolling flames downward and leaves the window behind. |
-| `transitions/flame-grilled_open.glsl` | Opening sweeps tall, rolling flames downward and leaves the window behind. |
-| `motion/focus-desaturation_inactive.glsl` | A brief loss of colour during focus changes, with 20% native unfocused dimming. |
+| `alternatives/flame-grilled_close.glsl` | Opening sweeps tall, rolling flames downward and leaves the window behind. |
+| `alternatives/flame-grilled_open.glsl` | Opening sweeps tall, rolling flames downward and leaves the window behind. |
+| `alternatives/focus-desaturation_inactive.glsl` | A brief loss of colour during focus changes, with 20% native unfocused dimming. |
 | `transitions/fractal-bloom_close.glsl` | Windows appear and disappear through a mirrored kaleidoscope mandala. |
 | `transitions/fractal-bloom_open.glsl` | Windows appear and disappear through a mirrored kaleidoscope mandala. |
 | `transitions/ghostly-tear-wave_close.glsl` | Opening begins along an uneven horizontal line near the window's centre. |
 | `transitions/ghostly-tear-wave_open.glsl` | Opening begins along an uneven horizontal line near the window's centre. |
-| `transitions/glitch_close.glsl` | Opening vibrates the window into existence through displaced digital bands, staggered blocks, and RGB separation. |
-| `transitions/glitch_open.glsl` | Opening vibrates the window into existence through displaced digital bands, staggered blocks, and RGB separation. |
+| `alternatives/glitch_close.glsl` | Opening vibrates the window into existence through displaced digital bands, staggered blocks, and RGB separation. |
+| `alternatives/glitch_open.glsl` | Opening vibrates the window into existence through displaced digital bands, staggered blocks, and RGB separation. |
 | `layers/hologram-boot_close.glsl` | Layer surfaces boot in staggered cyan strips with horizontal glitch offsets. |
 | `layers/hologram-boot_open.glsl` | Layer surfaces boot in staggered cyan strips with horizontal glitch offsets. |
-| `motion/ink-drain_inactive.glsl` | A dark desaturating diagonal sweep affects only the window losing focus. |
+| `alternatives/ink-drain_inactive.glsl` | A dark desaturating diagonal sweep affects only the window losing focus. |
 | `motion/ink-fade_inactive.glsl` | A brush-textured cool desaturation briefly passes across the window losing focus. |
 | `transitions/kzzzt-close_close.glsl` | Closing overdrives the window's own colours into phosphor and tears it into bands, then blows it out like a fuse, with one overexposed pop and a short fading afterglow of its brightest pixels. |
 | `transitions/kzzzt-open_open.glsl` | Opening strikes the window into being with one overexposed, torn frame, then it stutters in through displaced bands and phosphor bloom while circuit traces flare at its edges and settle. |
 | `transitions/magic_close.glsl` | Opening reveals the window from a violet puff surrounded by drifting golden four-point sparkles. |
 | `transitions/magic_open.glsl` | Opening reveals the window from a violet puff surrounded by drifting golden four-point sparkles. |
-| `transitions/old-tv_close.glsl` | Closing collapses the picture into a horizontal phosphor line, then a brighter central blink that lingers before winking out. |
-| `transitions/old-tv_open.glsl` | Closing collapses the picture into a horizontal phosphor line, then a brighter central blink that lingers before winking out. |
-| `transitions/paint-burst_close.glsl` | A closing window breaks into diagonal dry-brush pigment islands with magenta and cyan edges. |
+| `alternatives/old-tv_close.glsl` | Closing collapses the picture into a horizontal phosphor line, then a brighter central blink that lingers before winking out. |
+| `alternatives/old-tv_open.glsl` | Closing collapses the picture into a horizontal phosphor line, then a brighter central blink that lingers before winking out. |
+| `alternatives/paint-burst_close.glsl` | A closing window breaks into diagonal dry-brush pigment islands with magenta and cyan edges. |
 | `layers/panel-glide_close.glsl` | A short vertical glide and fade for layer-shell surfaces as they appear or disappear. |
 | `layers/panel-glide_open.glsl` | A short vertical glide and fade for layer-shell surfaces as they appear or disappear. |
 | `layers/panel-slide_close.glsl` | Panels slide behind a crisp brass reveal bar punctuated by cyan teeth. |
 | `layers/panel-slide_open.glsl` | Panels slide behind a crisp brass reveal bar punctuated by cyan teeth. |
-| `transitions/paper-animation_close.glsl` | A sheet falls and unfurls on opening, then scrunches and falls away on closing. |
-| `transitions/paper-animation_open.glsl` | A sheet falls and unfurls on opening, then scrunches and falls away on closing. |
+| `alternatives/paper-animation_close.glsl` | A sheet falls and unfurls on opening, then scrunches and falls away on closing. |
+| `alternatives/paper-animation_open.glsl` | A sheet falls and unfurls on opening, then scrunches and falls away on closing. |
 | `transitions/petal-gather_open.glsl` | A curling breeze of cream, pink and lilac petals gathers along the edge of an appearing window. |
 | `transitions/petal-scatter_close.glsl` | A gust peels petals away from a receding window edge and carries them through the cleared space. |
 | `transitions/reveal_close.glsl` | A bundled opening and closing reveal animation. |
 | `transitions/reveal_open.glsl` | A bundled opening and closing reveal animation. |
-| `transitions/shattered-glass_close.glsl` | Opening reassembles an irregular fracture map. |
-| `transitions/shattered-glass_open.glsl` | Opening reassembles an irregular fracture map. |
+| `alternatives/shattered-glass_close.glsl` | Opening reassembles an irregular fracture map. |
+| `alternatives/shattered-glass_open.glsl` | Opening reassembles an irregular fracture map. |
 | `motion/signal-break_inactive.glsl` | The window losing focus fractures into coarse pixels, displaced strips and split colour; the incoming window stays clear. |
 | `transitions/sky-manipulation_close.glsl` | A bowed, rippling fold of space sweeps across the window, swallowing it on close and unfolding it on open, with a chromatic crease and glowing strain lines. |
 | `transitions/sky-manipulation_open.glsl` | A bowed, rippling fold of space sweeps across the window, swallowing it on close and unfolding it on open, with a chromatic crease and glowing strain lines. |
@@ -335,13 +337,13 @@ One-shot animations driven by `progress`. Every `_close` reaches alpha 0 at
 | `transitions/triangle-flaps_open.glsl` | Equilateral triangles point alternately up and down. |
 | `transitions/vhs_close.glsl` | Opening introduces the window through horizontal tape stretch, rolling tracking errors, scanlines, noise, and colour bleed. |
 | `transitions/vhs_open.glsl` | Opening introduces the window through horizontal tape stretch, rolling tracking errors, scanlines, noise, and colour bleed. |
-| `transitions/void_close.glsl` | Opening grows a broad violet vortex around a black core and releases the twisting window. |
-| `transitions/void_open.glsl` | Opening grows a broad violet vortex around a black core and releases the twisting window. |
+| `alternatives/void_close.glsl` | Opening grows a broad violet vortex around a black core and releases the twisting window. |
+| `alternatives/void_open.glsl` | Opening grows a broad violet vortex around a black core and releases the twisting window. |
 | `transitions/water-conjure_close.glsl` | A drop lands, a water column rises, and a foamy frame fills inward; closing reverses into a puddle. |
 | `transitions/water-conjure_open.glsl` | A drop lands, a water column rises, and a foamy frame fills inward; closing reverses into a puddle. |
 | `transitions/water-splash_close.glsl` | A water-drop impact seen from above, intended for closing windows. |
-| `transitions/wet-paint_close.glsl` | Opening pours long, uneven paint streams down the window. |
-| `transitions/wet-paint_open.glsl` | Opening pours long, uneven paint streams down the window. |
+| `alternatives/wet-paint_close.glsl` | Opening pours long, uneven paint streams down the window. |
+| `alternatives/wet-paint_open.glsl` | Opening pours long, uneven paint streams down the window. |
 | `transitions/wobbly-lifecycle_close.glsl` | Elastic-sheet deformation for opening and closing windows. |
 | `transitions/wobbly-lifecycle_open.glsl` | Elastic-sheet deformation for opening and closing windows. |
 | `motion/wobbly-move_move.glsl` | Elastic deformation during animated moves, resizes, and layout changes. |
@@ -366,8 +368,8 @@ For the LinuxDotFile additions:
 
 - `exit_*.glsl` are ported from [kadaliao/exit](https://github.com/kadaliao/exit)
   (MIT, see `LICENSES/kadaliao-MIT.txt`).
-- `transitions/dissolve_open.glsl`, `window/reading_mode.glsl`, `transitions/smoke_close.glsl` and
-  `motion/wobble_move.glsl` come from the
+- `alternatives/dissolve_open.glsl`, `window/reading_mode.glsl`, `transitions/smoke_close.glsl` and
+  `alternatives/wobble_move.glsl` come from the
   [HyprWindowShade-GUI examples](https://github.com/ManofJELLO/HyprWindowShade-GUI/tree/main/examples/shaders)
   (MIT, see `LICENSES/HyprWindowShade-GUI-MIT.txt`).
 - The remaining added shaders were written for
