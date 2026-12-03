@@ -1,5 +1,5 @@
-// 1. ABSOLUTE FIRST: Require GLES 3.2 to match Hyprland's TEXVERTSRC320
 #version 320 es
+// Require GLES 3.2 to match Hyprland's TEXVERTSRC320
 // CRITICAL FIX: Use highp to handle large uptime values from std::chrono::steady_clock
 precision highp float;
 
